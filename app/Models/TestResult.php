@@ -19,7 +19,8 @@ class TestResult extends Model
     ];
 
     public function patient()
-    {
-        return $this->belongsTo(CovidPatient::class, 'covid_patient_id');
-    }
+{
+    return $this->belongsTo(CovidPatient::class, 'covid_patient_id');
+}
+
 }

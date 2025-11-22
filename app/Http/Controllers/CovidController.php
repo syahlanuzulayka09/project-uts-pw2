@@ -7,6 +7,7 @@ use App\Models\CovidPatient;
 use App\Models\TestResult;
 use App\Models\Hospital;
 
+
 class CovidController extends Controller
 {
     // 🔹 Menampilkan semua data pasien

@@ -19,14 +19,16 @@
             <div class="card shadow-sm">
                 <div class="card-body">
 
-                    <h5 class="fw-bold">{{ $result->patient->nama ?? 'Pasien Tidak Ditemukan' }}</h5>
+                    {{-- TAMPILKAN NAMA PASIEN --}} 
+                    <h5 class="fw-bold">
+                        {{ $result->patient->nama_pasien ?? 'Pasien Tidak Ditemukan' }}
+                    </h5>
 
                     <p class="mb-1">🗓 Tanggal Tes: <b>{{ $result->tanggal_tes }}</b></p>
                     <p class="mb-1">🔍 Hasil: <b>{{ $result->hasil_tes }}</b></p>
                     <p class="mb-2">📄 Catatan: {{ $result->keterangan ?? '-' }}</p>
 
                     <div class="d-flex justify-content-between">
-
                         {{-- BUTTON EDIT --}}
                         <a href="{{ route('testresultEdit', $result->id) }}"
                            class="btn btn-warning btn-sm">Edit</a>
