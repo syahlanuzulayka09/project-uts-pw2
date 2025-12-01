@@ -1,42 +1,78 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Tambah Pasien Covid</title>
-</head>
-<body>
-    <h1>Form Tambah Pasien Covid</h1>
+@extends('layouts.app')
 
-    <form action="{{ route('covid.store') }}" method="POST">
-        @csrf
-        <label>Nama Pasien:</label><br>
-        <input type="text" name="nama_pasien" required><br><br>
+@section('content')
+<div class="container mt-4">
 
-        <label>Umur:</label><br>
-        <input type="number" name="umur" required><br><br>
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Form Tambah Pasien Covid</h4>
+        </div>
 
-        <label>Jenis Kelamin:</label><br>
-        <select name="jenis_kelamin" required>
-            <option value="Laki-laki">Laki-laki</option>
-            <option value="Perempuan">Perempuan</option>
-        </select><br><br>
+        <div class="card-body">
 
-        <label>Alamat:</label><br>
-        <textarea name="alamat" required></textarea><br><br>
+            <form action="{{ route('covid.store') }}" method="POST">
+                @csrf
 
-        <label>Status Covid:</label><br>
-        <select name="status_covid" required>
-            <option value="Positif">Positif</option>
-            <option value="Negatif">Negatif</option>
-            <option value="Sembuh">Sembuh</option>
-        </select><br><br>
+                <div class="row">
+                    <!-- Nama Pasien -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nama Pasien</label>
+                        <input type="text" name="nama_pasien" class="form-control" required>
+                    </div>
 
-        <label>Tanggal Periksa:</label><br>
-        <input type="date" name="tanggal_periksa" required><br><br>
+                    <!-- Umur -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Umur</label>
+                        <input type="number" name="umur" class="form-control" required>
+                    </div>
 
-        <button type="submit">Simpan</button>
-    </form>
+                    <!-- Jenis Kelamin -->
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Jenis Kelamin</label>
+                        <select name="jenis_kelamin" class="form-control" required>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                </div>
 
-    <br>
-    <a href="{{ route('covid.index') }}">Kembali ke daftar pasien</a>
-</body>
-</html>
+                <!-- Alamat -->
+                <div class="mb-3">
+                    <label class="form-label">Alamat</label>
+                    <textarea name="alamat" class="form-control" rows="2" required></textarea>
+                </div>
+
+                <div class="row">
+                    <!-- Status Covid -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Status Covid</label>
+                        <select name="status_covid" class="form-control" required>
+                            <option value="Positif">Positif</option>
+                            <option value="Negatif">Negatif</option>
+                            <option value="Sembuh">Sembuh</option>
+                        </select>
+                    </div>
+
+                    <!-- Tanggal Periksa -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Tanggal Periksa</label>
+                        <input type="date" name="tanggal_periksa" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{{ route('covid.index') }}" class="btn btn-secondary">
+                        Kembali
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Simpan
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+@endsection

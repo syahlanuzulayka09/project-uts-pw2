@@ -26,10 +26,12 @@ class CovidPatient extends Model
      * Relasi ke tabel test_results
      * Satu pasien bisa punya banyak hasil tes
      */
-    public function testResults()
-    {
-        return $this->hasMany(TestResult::class, 'covid_patient_id');
-    }
+    
+public function testResults()
+{
+    return $this->hasMany(TestResult::class, 'covid_patient_id');
+}
+
 
     /**
      * (Opsional) Relasi ke rumah sakit jika nanti ditambahkan hospital_id di tabel pasien

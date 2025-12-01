@@ -5,11 +5,21 @@ use App\Http\Controllers\CovidController;
 use App\Http\Controllers\HospitalController; // ← WAJIB DITAMBAHKAN
 use App\Models\CovidPatient;
 use App\Http\Controllers\TestResultController;
+use App\Http\Controllers\StatistikController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\NotifikasiController;
+use App\Http\Controllers\AdminProfileController;
 
 
 
 
+// Login Page
+Route::get('/login', [AuthController::class, 'loginPage'])->name('loginAdmin');
+// Proses Login
+Route::post('/login', [AuthController::class, 'login'])->name('loginProcess');
+// Logout
+Route::get('/logout', [AuthController::class, 'logout'])->name('logoutAdmin');
 
 // Dashboard
 Route::get('/', function () {
@@ -30,6 +40,10 @@ Route::get('/covid/{id}/edit', [CovidController::class, 'edit'])->name('covid.ed
 Route::put('/covid/{id}', [CovidController::class, 'update'])->name('covid.update');
 Route::delete('/covid/{id}', [CovidController::class, 'destroy'])->name('covid.destroy');
 
+Route::get('/vaksin', function () {
+    return view('vaksin.index');
+})->name('vaksinIndex');
+
 // CRUD Rumah Sakit
 Route::resource('hospitals', HospitalController::class);
 Route::get('/hospital', [HospitalController::class, 'index'])->name('hospital.index');
@@ -46,12 +60,18 @@ Route::get('/testresult-edit/{id}', [TestResultController::class, 'edit'])->name
 Route::put('/testresult-update/{id}', [TestResultController::class, 'update'])->name('testresultUpdate');
 Route::get('/testresult-delete/{id}', [TestResultController::class, 'destroy'])->name('testresultDelete');
 
+Route::get('/statistik', [StatistikController::class, 'index'])->name('statistik.index');
 
 
 Route::get('/report', [ReportController::class, 'index'])->name('reportIndex');
-Route::get('/report/create', [ReportController::class, 'create'])->name('reportCreate');
-Route::post('/report/store', [ReportController::class, 'store'])->name('reportStore');
-Route::get('/report/edit/{id}', [ReportController::class, 'edit'])->name('reportEdit');
-Route::post('/report/update/{id}', [ReportController::class, 'update'])->name('reportUpdate');
-Route::get('/report/delete/{id}', [ReportController::class, 'destroy'])->name('reportDelete');
+Route::get('/report/export-pdf', [ReportController::class, 'exportPDF'])->name('report.exportPDF');
+
+Route::get('/notifikasi', [NotifikasiController::class, 'index'])->name('notifikasi');
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+
+
+Route::get('/admin-profile', [AdminProfileController::class, 'index'])->name('adminProfile');
+Route::post('/admin-profile/update', [AdminProfileController::class, 'update'])->name('adminProfileUpdate');
 
